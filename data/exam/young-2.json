@@ -1,0 +1,134 @@
+{
+ "world": "young",
+ "ly": 20,
+ "size": 15,
+ "seed": 2,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We need to glance at each colour to spot any strong marks that appear after 2 or 3 nights.",
+   "look": "violet",
+   "nights": 3
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 3,
+   "blocked": false,
+   "marks": {
+    "O3": 2.3
+   },
+   "left": 37
+  },
+  {
+   "who": "keeper",
+   "say": "We need to check for oxygen and water vapour, strong marks appear after 2 nights",
+   "look": "red",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O2": -0.7,
+    "H2O": 35.0
+   },
+   "left": 35
+  },
+  {
+   "who": "keeper",
+   "say": "We need to check for CO2 and methane to confirm habitability",
+   "look": "heat",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "CO2": 17.4,
+    "CH4": 62.6,
+    "H2O": 15.2
+   },
+   "left": 33
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm ozone to see if oxygen is present",
+   "look": "violet",
+   "nights": 11
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 11,
+   "blocked": false,
+   "marks": {
+    "O3": 0.7
+   },
+   "left": 22
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm if oxygen is present, which would change our view of habitability.",
+   "look": "red",
+   "nights": 12
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 12,
+   "blocked": false,
+   "marks": {
+    "O2": -0.9,
+    "H2O": 90.8
+   },
+   "left": 10
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm oxygen, a weak mark that could change our view of the planet's atmosphere.",
+   "look": "red",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O2": -1.2,
+    "H2O": 97.0
+   },
+   "left": 8
+  },
+  {
+   "who": "finder",
+   "say": "The planet has water vapour, carbon dioxide, and methane. These gases can mean there is water and maybe life. The planet could be alive."
+  },
+  {
+   "who": "doubter",
+   "say": "The marks of water vapour, carbon dioxide, and methane can come from hot rock or volcanic gas. They do not prove life. Only a very strong signal would show life."
+  },
+  {
+   "who": "verdict",
+   "verdict": "cannot tell",
+   "sure": 60,
+   "why": "Strong signals of water vapour, CO2 and CH4 are present, but without oxygen or other clear biosignatures we cannot confirm life.",
+   "message": "We have found water vapour, carbon dioxide, and methane, but we cannot yet say if life is present.",
+   "marks": {
+    "O3": 0.7,
+    "O2": -1.2,
+    "H2O": 97.0,
+    "CO2": 17.4,
+    "CH4": 62.6
+   },
+   "changed_by_code": false,
+   "grade": "careful"
+  }
+ ]
+}

@@ -45,7 +45,7 @@ They only get numbers from the telescope code, and they are never told which pla
 | World | Truth | First version | Second version |
 |---|---|---|---|
 | Earth today | alive | cannot tell | **alive** |
-| Earth 3 billion years ago | alive | cannot tell | not run yet, the free AI ran out |
+| Earth 3 billion years ago | alive | cannot tell | cannot tell |
 | Venus, above its clouds | dead | cannot tell | **dead** |
 | A big Mars | dead | cannot tell | **dead** |
 | A dead world full of oxygen | dead | cannot tell | alive, which is WRONG |
