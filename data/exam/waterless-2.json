@@ -1,0 +1,89 @@
+{
+ "world": "waterless",
+ "ly": 20,
+ "size": 15,
+ "seed": 2,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We start with a quick glance at violet to see if ozone shows up.",
+   "look": "violet",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O3": 56.0
+   },
+   "left": 38
+  },
+  {
+   "who": "keeper",
+   "say": "We have ozone but need to check for oxygen and water vapour. So we look at red.",
+   "look": "red",
+   "nights": 1
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 1,
+   "blocked": false,
+   "marks": {
+    "O2": 33.2,
+    "H2O": 0.4
+   },
+   "left": 37
+  },
+  {
+   "who": "keeper",
+   "say": "We need to look at heat to see CO2, methane, and water vapour",
+   "look": "heat",
+   "nights": 1
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 1,
+   "blocked": false,
+   "marks": {
+    "CO2": 57.2,
+    "CH4": 0.8,
+    "H2O": -0.3
+   },
+   "left": 36
+  },
+  {
+   "who": "keeper",
+   "say": "All strong gases are confirmed and the weak water vapour cannot reach a real mark with the remaining nights, so further observing will not change our conclusion.",
+   "look": null
+  },
+  {
+   "who": "finder",
+   "say": "The planet shows strong signs of oxygen, ozone, and carbon dioxide. These gases are good for life."
+  },
+  {
+   "who": "doubter",
+   "say": "I doubt life because the marks can come from non living things like big fires or volcanoes. Oxygen and ozone can form from sunlight breaking water, and CO2 can come from volcanoes, so life is not needed. The mix of all three is rare without life, so I stay skeptical until more data."
+  },
+  {
+   "who": "verdict",
+   "verdict": "alive",
+   "sure": 70,
+   "why": "Oxygen and ozone are reactive gases that must be replenished; the strong signals of both, together with carbon dioxide, make a non\u2011living source unlikely, especially since water vapor is not strongly detected.",
+   "message": "Our planet shows signs of life.",
+   "marks": {
+    "O3": 56.0,
+    "O2": 33.2,
+    "H2O": 0.4,
+    "CO2": 57.2,
+    "CH4": 0.8
+   },
+   "changed_by_code": false,
+   "grade": "WRONG"
+  }
+ ]
+}

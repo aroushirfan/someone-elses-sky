@@ -1,0 +1,69 @@
+@font-face { font-family: Schibsted; src: url(fonts/schibsted.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+@font-face { font-family: Reenie; src: url(fonts/reenie.woff2) format("woff2"); font-display: swap }
+:root {
+  --ink: #25264a; --soft: #5f6082; --line: #cfcbdf; --slip: #fcfbfd; --lilac: #d5caf3; --butter: #f6dd7a;
+  --wax: #c8402c; --mint: #b5dfca; --sky: #d3e2ea; --blush: #f4cfcb;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html, body { margin: 0; height: 100%; overflow: hidden }
+body { font: 400 16px/1.5 Schibsted, "Segoe UI", sans-serif; color: var(--ink);
+  background: radial-gradient(90% 80% at 30% 20%, #efeaf6 0, #dfe5f0 45%, #cfdee6 78%, #c3cfdf 100%) }
+#gl, #marks, .glass { position: fixed; inset: 0; width: 100%; height: 100% }
+#marks { cursor: grab; touch-action: none; outline-offset: -4px } #marks:active { cursor: grabbing } #marks.hit { cursor: pointer }
+/* the edge of an old glass plate, where the coating stops */
+.glass { pointer-events: none; box-shadow: inset 0 0 0 7px #ffffff59, inset 0 0 90px #8f8ab53d, inset 0 0 6px 8px #6d6a9c1f }
+
+header { position: fixed; top: 24px; left: 32px; right: 440px; display: flex; gap: 10px 28px; align-items: baseline; flex-wrap: wrap; pointer-events: none }
+header > * { pointer-events: auto }
+h1 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; margin: 0 }
+nav { display: flex; gap: 4px; background: #f6f4fbd9; border-radius: 10px; padding: 3px }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; border-radius: 8px }
+nav button { padding: 5px 11px; font-size: 15px; color: var(--soft) }
+nav button:hover { background: #ffffff70; color: var(--ink) } nav button.on { background: var(--ink); color: #fff }
+:focus-visible { outline: 2.5px solid var(--wax); outline-offset: 2px }
+
+#slip { position: fixed; right: 24px; top: 24px; bottom: 24px; width: 392px; background: var(--slip); border-radius: 6px; padding: 26px 26px 30px;
+  overflow: auto; box-shadow: 0 1px 0 #fff inset, 0 14px 40px -12px #4a457a59; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+#slip h2 { font-size: 27px; line-height: 1.12; letter-spacing: -.025em; font-weight: 650; margin: 0 0 10px; text-wrap: balance }
+#slip h3 { font-size: 17px; font-weight: 650; margin: 28px 0 6px; letter-spacing: -.01em }
+#slip p { margin: 0 0 12px; text-wrap: pretty } #slip .quiet { color: var(--soft); font-size: 14.5px }
+.hand { font-family: Reenie, cursive; font-size: 27px; line-height: 1; color: var(--wax) }
+.go { background: var(--ink); color: #fff; padding: 11px 18px; font-weight: 600; width: 100% } .go:hover { background: #3a3b6c } .go:disabled { opacity: .45; cursor: default }
+.pick { display: grid; gap: 6px; margin: 4px 0 18px }
+.pick button { text-align: left; padding: 9px 12px; background: #f1eef8; display: flex; justify-content: space-between; gap: 12px; align-items: baseline }
+.pick button:hover { background: var(--lilac) } .pick span { color: var(--soft); font-size: 14px; text-align: right; line-height: 1.3 }
+label { display: block; font-size: 14.5px; font-weight: 600; margin: 0 0 5px }
+input[type=text], input[type=date] { font: inherit; color: inherit; width: 100%; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff }
+input[type=range] { width: 100%; accent-color: var(--ink); margin: 4px 0 }
+.back { color: var(--soft); font-size: 15px; padding: 2px 0; margin-bottom: 12px; text-decoration: underline; text-underline-offset: 3px } .back:hover { color: var(--ink) }
+
+.window { position: relative; height: 30px; background: #ece9f5; border-radius: 5px; margin: 8px 0 4px; overflow: hidden }
+.window i { position: absolute; top: 0; bottom: 0; background: var(--butter) } .window b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--wax) }
+.ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); margin-bottom: 12px }
+#slip canvas { width: 100%; display: block; border-radius: 5px }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums } td, th { padding: 6px 0; border-bottom: 1px solid #e8e5f0; text-align: left; font-weight: 400 } td:last-child, th:last-child { text-align: right }
+.yes { background: var(--mint) } .no { background: var(--blush) } .tag { padding: 2px 8px; border-radius: 5px; font-weight: 600; font-size: 14px; white-space: nowrap } .idk { background: #e6e3ef }
+
+.say { display: grid; grid-template-columns: 46px 1fr; gap: 12px; margin: 0 0 16px } .say svg { width: 46px; height: 46px } .say p { margin: 0 } .say strong { display: block; font-size: 14px }
+.marks { margin: -4px 0 18px 58px; display: grid; gap: 5px } .marks div { display: grid; grid-template-columns: 104px 1fr 48px; gap: 8px; align-items: center; font-size: 14px }
+.marks u { height: 9px; border-radius: 3px; background: #ece9f5; display: block; text-decoration: none; position: relative; overflow: hidden } .marks u i { position: absolute; inset: 0 auto 0 0; background: var(--lilac) } .marks .real i { background: var(--ink) }
+.marks em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums }
+.verdict { padding: 16px 18px; border-radius: 8px; margin: 6px 0 16px } .verdict b { font-size: 22px; letter-spacing: -.02em; display: block; line-height: 1.2; margin-bottom: 6px }
+.lid { transform-box: fill-box; transform-origin: top; animation: blink 5.5s infinite } .say:nth-child(2n) .lid { animation-delay: 1.7s }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(0) } 97% { transform: scaleY(1) } }
+.row { display: flex; gap: 8px; align-items: center; margin: 0 0 12px } .row label { margin: 0; font-weight: 400 } .row input { width: 18px; height: 18px; accent-color: var(--ink); flex: none }
+
+#flight { position: fixed; left: 32px; bottom: 34px; pointer-events: none; background: var(--slip); border-radius: 6px; padding: 20px 26px 18px; min-width: 420px; box-shadow: 0 14px 40px -12px #4a457a59 } .big { font-size: 78px; line-height: .9; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums } .unit { margin-left: 12px; font-size: 18px }
+#flight p { margin: 10px 0 0; font-size: 18px; color: var(--soft) }
+#stripbar { position: fixed; left: 32px; right: 448px; bottom: 26px; display: flex; gap: 16px; align-items: flex-end } #play { background: var(--ink); color: #fff; padding: 10px 18px; font-weight: 600; min-width: 82px }
+.slide { flex: 1; position: relative } output { font-weight: 700; font-size: 34px; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums }
+#load { position: fixed; left: 32px; bottom: 28px; margin: 0; color: var(--soft) }
+
+@media (max-width: 860px) {
+  header { left: 18px; right: 18px; top: 16px } nav button { font-size: 14px; padding: 4px 9px }
+  #slip { left: 10px; right: 10px; width: auto; top: auto; bottom: 10px; height: 50%; padding: 20px }
+  #flight { min-width: 0; right: 18px; left: 18px; bottom: calc(50% + 24px) } .big { font-size: 48px } .unit { font-size: 15px; margin-left: 8px }
+  #stripbar { left: 14px; right: 14px; bottom: calc(50% + 18px) } output { font-size: 24px } #load { left: 18px; bottom: calc(50% + 24px) }
+}
+@media (prefers-reduced-motion: reduce) { .lid { animation: none } }

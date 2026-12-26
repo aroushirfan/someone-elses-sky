@@ -1,0 +1,67 @@
+{
+ "world": "mars",
+ "ly": 20,
+ "size": 15,
+ "seed": 1,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We need to find oxygen and water vapor to assess habitability.",
+   "look": "red",
+   "nights": 20
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 20,
+   "blocked": false,
+   "marks": {
+    "O2": 1.4,
+    "H2O": 2.0
+   },
+   "left": 20
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm water vapour and check for CO2 and methane, so we should use the remaining nights on the heat band.",
+   "look": "heat",
+   "nights": 20
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 20,
+   "blocked": false,
+   "marks": {
+    "CO2": 13.4,
+    "CH4": -0.8,
+    "H2O": 2.8
+   },
+   "left": 0
+  },
+  {
+   "who": "finder",
+   "say": "The planet has clear carbon dioxide. That gas can keep heat. It may help life."
+  },
+  {
+   "who": "doubter",
+   "say": "CO2 is strong and real. Oxygen and water signals are weak and could be noise. The planet could be hot and dry with CO2 but no life."
+  },
+  {
+   "who": "verdict",
+   "verdict": "cannot tell",
+   "sure": 30,
+   "why": "CO2 is clear but oxygen and water are weak. Life needs more gases to stay.",
+   "message": "We cannot be sure if life exists here.",
+   "marks": {
+    "O2": 1.4,
+    "H2O": 2.8,
+    "CO2": 13.4,
+    "CH4": -0.8
+   },
+   "changed_by_code": false,
+   "grade": "careful"
+  }
+ ]
+}

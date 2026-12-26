@@ -1,0 +1,52 @@
+{
+ "world": "titan",
+ "ly": 20,
+ "size": 15,
+ "seed": 1,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We want to see oxygen and water, which are key for life. Red light shows both.",
+   "look": "red",
+   "nights": 20
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 20,
+   "blocked": false,
+   "marks": {
+    "O2": 1.3,
+    "H2O": 1.4
+   },
+   "left": 20
+  },
+  {
+   "who": "keeper",
+   "say": "We cannot reach the 5\u2011times\u2011noise threshold for any gas with the remaining nights, so further observing will not change our conclusion.",
+   "look": null
+  },
+  {
+   "who": "finder",
+   "say": "We have no strong signs of gases yet. We cannot confirm life. We need more nights of observation."
+  },
+  {
+   "who": "doubter",
+   "say": "The marks for oxygen and water are only 1.3 and 1.4 times the noise, so they are not real. That means we cannot say the planet has life. We need more nights to see stronger marks."
+  },
+  {
+   "who": "verdict",
+   "verdict": "cannot tell",
+   "sure": 30,
+   "why": "We see only weak hints of oxygen and water, not enough to be real. No other gases show up, so we cannot say if life exists.",
+   "message": "We do not yet know if life lives here.",
+   "marks": {
+    "O2": 1.3,
+    "H2O": 1.4
+   },
+   "changed_by_code": false,
+   "grade": "careful"
+  }
+ ]
+}

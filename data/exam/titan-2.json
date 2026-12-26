@@ -1,0 +1,122 @@
+{
+ "world": "titan",
+ "ly": 20,
+ "size": 15,
+ "seed": 2,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We need to check for oxygen and water vapour first",
+   "look": "red",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O2": 2.3,
+    "H2O": -0.7
+   },
+   "left": 38
+  },
+  {
+   "who": "keeper",
+   "say": "We need to check for ozone, which appears in violet and we have not looked at it yet.",
+   "look": "violet",
+   "nights": 12
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 12,
+   "blocked": false,
+   "marks": {
+    "O3": 0.4
+   },
+   "left": 26
+  },
+  {
+   "who": "keeper",
+   "say": "We need to glance at heat to check for CO2 and methane",
+   "look": "heat",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "CO2": 0.1,
+    "CH4": 200.8,
+    "H2O": -1.4
+   },
+   "left": 24
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm oxygen presence to assess habitability",
+   "look": "red",
+   "nights": 7
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 7,
+   "blocked": false,
+   "marks": {
+    "O2": 0.7,
+    "H2O": -1.0
+   },
+   "left": 17
+  },
+  {
+   "who": "keeper",
+   "say": "We need to check ozone to see if the planet has a protective layer",
+   "look": "violet",
+   "nights": 1
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 1,
+   "blocked": false,
+   "marks": {
+    "O3": 0.1
+   },
+   "left": 16
+  },
+  {
+   "who": "keeper",
+   "say": "We cannot reach a 5\u2011noise threshold for any other gas with the remaining nights; methane is strong but does not prove life without oxygen.",
+   "look": null
+  },
+  {
+   "who": "finder",
+   "say": "Methane is strong in the light. That can mean life. The planet may have water if the air is right."
+  },
+  {
+   "who": "doubter",
+   "say": "Methane is real, but it can come from volcanoes or rocks. The other gases are not real, so we cannot say the planet has life. We must wait for more data."
+  },
+  {
+   "who": "verdict",
+   "verdict": "cannot tell",
+   "sure": 55,
+   "why": "Methane is strong, but it can come from volcanoes or rocks. Other gases that would support life are not real. We need more data to decide.",
+   "message": "We have found strong methane, but we cannot yet say if life exists.",
+   "marks": {
+    "O2": 0.7,
+    "H2O": -1.0,
+    "O3": 0.1,
+    "CO2": 0.1,
+    "CH4": 200.8
+   },
+   "changed_by_code": false,
+   "grade": "careful"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "world": "waterless",
+ "ly": 20,
+ "size": 15,
+ "seed": 1,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We want to detect ozone first to see if the planet has a protective layer",
+   "look": "violet",
+   "nights": 20
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 20,
+   "blocked": false,
+   "marks": {
+    "O3": 171.0
+   },
+   "left": 20
+  },
+  {
+   "who": "keeper",
+   "say": "We have ozone, now we need to check for oxygen and water. Red shows those and 20 nights will give a strong signal.",
+   "look": "red",
+   "nights": 20
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 20,
+   "blocked": false,
+   "marks": {
+    "O2": 152.9,
+    "H2O": 0.3
+   },
+   "left": 0
+  },
+  {
+   "who": "finder",
+   "say": "The planet has strong signs of oxygen and ozone, which are good for life. The water vapor mark is not real, so we cannot be sure it has water. Still, the oxygen and ozone suggest the air could support life."
+  },
+  {
+   "who": "doubter",
+   "say": "The oxygen and ozone could come from sunlight breaking up water, not from living things. Without real water vapor we cannot say the planet is alive. So I think it is probably dead."
+  },
+  {
+   "who": "verdict",
+   "verdict": "cannot tell",
+   "sure": 55,
+   "why": "We see strong oxygen and ozone, but no water vapor. Those gases can stay without life, so we cannot be sure.",
+   "message": "We do not yet know if life exists here.",
+   "marks": {
+    "O3": 171.0,
+    "O2": 152.9,
+    "H2O": 0.3
+   },
+   "changed_by_code": false,
+   "grade": "careful"
+  }
+ ]
+}

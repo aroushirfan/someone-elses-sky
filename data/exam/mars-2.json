@@ -1,0 +1,135 @@
+{
+ "world": "mars",
+ "ly": 20,
+ "size": 15,
+ "seed": 2,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We need to see if oxygen or water vapour is present, which are key for habitability.",
+   "look": "red",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O2": 2.4,
+    "H2O": -0.5
+   },
+   "left": 38
+  },
+  {
+   "who": "keeper",
+   "say": "We must glance at violet first before confirming oxygen",
+   "look": "violet",
+   "nights": 1
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 1,
+   "blocked": false,
+   "marks": {
+    "O3": 1.3
+   },
+   "left": 37
+  },
+  {
+   "who": "keeper",
+   "say": "We need to glance at heat to see if any strong marks appear for CO2, methane, or water vapour.",
+   "look": "heat",
+   "nights": 1
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 1,
+   "blocked": false,
+   "marks": {
+    "CO2": 3.1,
+    "CH4": 0.8,
+    "H2O": -0.5
+   },
+   "left": 36
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm oxygen, which would change our assessment of the planet\u2019s habitability",
+   "look": "red",
+   "nights": 7
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 7,
+   "blocked": false,
+   "marks": {
+    "O2": 0.8,
+    "H2O": -0.6
+   },
+   "left": 29
+  },
+  {
+   "who": "keeper",
+   "say": "CO2 mark needs more nights to confirm",
+   "look": "heat",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "CO2": 4.4,
+    "CH4": -0.2,
+    "H2O": 0.3
+   },
+   "left": 27
+  },
+  {
+   "who": "keeper",
+   "say": "We need to glance at each colour first to confirm no strong marks appear",
+   "look": "violet",
+   "nights": 1
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 1,
+   "blocked": false,
+   "marks": {
+    "O3": 1.3
+   },
+   "left": 26
+  },
+  {
+   "who": "finder",
+   "say": "We see no clear signs of gases. The planet could still have water if its air is right."
+  },
+  {
+   "who": "doubter",
+   "say": "We see no clear signs of life. The weak marks could come from natural processes like volcanoes or UV light, not from living beings. The planet might still hold water if its air is right."
+  },
+  {
+   "who": "verdict",
+   "verdict": "dead",
+   "sure": 80,
+   "why": "The only strong gas is carbon dioxide, which can be produced without life. No oxygen, methane or other life\u2011linked gases are detected above noise. The data show no need for biological processes.",
+   "message": "We find no signs of life on the planet.",
+   "marks": {
+    "O2": 0.8,
+    "H2O": 0.3,
+    "O3": 1.3,
+    "CO2": 4.4,
+    "CH4": -0.2
+   },
+   "changed_by_code": false,
+   "grade": "right"
+  }
+ ]
+}

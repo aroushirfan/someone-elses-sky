@@ -1,0 +1,138 @@
+{
+ "world": "earth",
+ "ly": 20,
+ "size": 15,
+ "seed": 2,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We need to see water vapour to know if the planet can hold liquid water",
+   "look": "red",
+   "nights": 12
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 12,
+   "blocked": false,
+   "marks": {
+    "O2": 60.6,
+    "H2O": 113.0
+   },
+   "left": 28
+  },
+  {
+   "who": "keeper",
+   "say": "We need to check for ozone with a short glance at violet",
+   "look": "violet",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O3": 52.7
+   },
+   "left": 26
+  },
+  {
+   "who": "keeper",
+   "say": "We have not yet checked for CO2 or methane, so we need to look in the heat band",
+   "look": "heat",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "CO2": 5.2,
+    "CH4": 2.5,
+    "H2O": 100.4
+   },
+   "left": 24
+  },
+  {
+   "who": "keeper",
+   "say": "Methane is weak; need more data to confirm if it exists, which could change our view of life",
+   "look": "heat",
+   "nights": 6
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 6,
+   "blocked": false,
+   "marks": {
+    "CO2": 9.8,
+    "CH4": 3.1,
+    "H2O": 202.0
+   },
+   "left": 18
+  },
+  {
+   "who": "keeper",
+   "say": "Methane is weak and may change our view of the planet\u2019s atmosphere. We need to confirm it with 13 more nights.",
+   "look": "heat",
+   "nights": 12
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 12,
+   "blocked": false,
+   "marks": {
+    "CO2": 15.1,
+    "CH4": 4.8,
+    "H2O": 320.7
+   },
+   "left": 6
+  },
+  {
+   "who": "keeper",
+   "say": "Methane is unclear, need more data",
+   "look": "heat",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "CO2": 15.6,
+    "CH4": 5.2,
+    "H2O": 336.3
+   },
+   "left": 4
+  },
+  {
+   "who": "finder",
+   "say": "The planet is small and warm enough for liquid water if its air is right. The air has real signs of water vapour, oxygen, methane, carbon dioxide and ozone, which are good clues that life could exist."
+  },
+  {
+   "who": "doubter",
+   "say": "The marks are real because they are far above the noise. Things like volcanoes or weather can make water vapor, carbon dioxide, and even some methane. But the mix of oxygen, methane and ozone is hard to make without life, so we are still doubtful."
+  },
+  {
+   "who": "verdict",
+   "verdict": "alive",
+   "sure": 85,
+   "why": "Oxygen and methane together are hard to keep without life. Ozone shows oxygen is present. The mix points to living gas makers.",
+   "message": "We have found signs that life may be on this world.",
+   "marks": {
+    "O2": 60.6,
+    "H2O": 336.3,
+    "O3": 52.7,
+    "CO2": 15.6,
+    "CH4": 5.2
+   },
+   "changed_by_code": false,
+   "grade": "right"
+  }
+ ]
+}

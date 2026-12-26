@@ -1,0 +1,105 @@
+{
+ "world": "venus",
+ "ly": 20,
+ "size": 15,
+ "seed": 2,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We start with violet to look for ozone, the first step in checking the atmosphere.",
+   "look": "violet",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O3": 2.3
+   },
+   "left": 38
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm ozone to decide habitability",
+   "look": "violet",
+   "nights": 7
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 7,
+   "blocked": false,
+   "marks": {
+    "O3": 0.5
+   },
+   "left": 31
+  },
+  {
+   "who": "keeper",
+   "say": "We need to check red for oxygen and water vapour first",
+   "look": "red",
+   "nights": 2
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 2,
+   "blocked": false,
+   "marks": {
+    "O2": 0.4,
+    "H2O": 0.7
+   },
+   "left": 29
+  },
+  {
+   "who": "keeper",
+   "say": "We need to confirm water vapour and other gases; heat gives the best chance to reach 5\u00d7 noise in 2\u20133 nights.",
+   "look": "heat",
+   "nights": 12
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 12,
+   "blocked": false,
+   "marks": {
+    "CO2": 596.4,
+    "CH4": -1.4,
+    "H2O": 17.2
+   },
+   "left": 17
+  },
+  {
+   "who": "keeper",
+   "say": "The remaining gases are below 5\u00d7 noise and cannot reach that level with the remaining nights",
+   "look": null
+  },
+  {
+   "who": "finder",
+   "say": "The planet shows water vapour and carbon dioxide. Water vapour means there is liquid water possible. Carbon dioxide can help keep the planet warm."
+  },
+  {
+   "who": "doubter",
+   "say": "I doubt the planet is alive. The marks of water vapour and carbon dioxide can come from a dead world with a thick atmosphere. Only a very strong signal would prove life."
+  },
+  {
+   "who": "verdict",
+   "verdict": "dead",
+   "sure": 85,
+   "why": "We see water vapour and carbon dioxide, but we do not see oxygen, ozone or methane. Those gases are needed for life and are not present. So the planet is likely dead.",
+   "message": "Our data shows no signs of life on the planet.",
+   "marks": {
+    "O3": 0.5,
+    "O2": 0.4,
+    "H2O": 17.2,
+    "CO2": 596.4,
+    "CH4": -1.4
+   },
+   "changed_by_code": false,
+   "grade": "right"
+  }
+ ]
+}

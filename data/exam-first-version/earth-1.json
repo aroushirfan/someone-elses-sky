@@ -1,0 +1,102 @@
+{
+ "world": "earth",
+ "ly": 20,
+ "size": 15,
+ "seed": 1,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We want to detect oxygen and water vapor, signs of life, so we start with red.",
+   "look": "red",
+   "nights": 10
+  },
+  {
+   "who": "telescope",
+   "band": "red",
+   "nights": 10,
+   "blocked": false,
+   "marks": {
+    "O2": 54.5,
+    "H2O": 105.2
+   },
+   "left": 30
+  },
+  {
+   "who": "keeper",
+   "say": "We want to see if the planet has greenhouse gases like CO2 or methane.",
+   "look": "heat",
+   "nights": 15
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 15,
+   "blocked": false,
+   "marks": {
+    "CO2": 13.8,
+    "CH4": 3.8,
+    "H2O": 277.7
+   },
+   "left": 15
+  },
+  {
+   "who": "keeper",
+   "say": "Methane is below the real threshold, we need more heat band data to confirm it.",
+   "look": "heat",
+   "nights": 4
+  },
+  {
+   "who": "telescope",
+   "band": "heat",
+   "nights": 4,
+   "blocked": false,
+   "marks": {
+    "CO2": 15.6,
+    "CH4": 4.0,
+    "H2O": 312.2
+   },
+   "left": 11
+  },
+  {
+   "who": "keeper",
+   "say": "We need to see ozone to know if the air can protect life. We have nights left to look at violet.",
+   "look": "violet",
+   "nights": 11
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 11,
+   "blocked": false,
+   "marks": {
+    "O3": 122.8
+   },
+   "left": 0
+  },
+  {
+   "who": "finder",
+   "say": "The planet has oxygen, ozone, water vapour, and carbon dioxide. These gases can make a breathable air and keep water liquid. It may be a place where life could exist."
+  },
+  {
+   "who": "doubter",
+   "say": "All the gases we see can be made by hot rocks and light, not by life. The planet could be a dead rock with a thin air that looks like it could breathe. Until we see more clear signs, we must stay skeptical."
+  },
+  {
+   "who": "verdict",
+   "verdict": "cannot tell",
+   "sure": 60,
+   "why": "We see oxygen, ozone, water, and carbon dioxide. These gases can come from rocks or life. Without clear methane we cannot be sure.",
+   "message": "We cannot be sure if life exists yet.",
+   "marks": {
+    "O2": 54.5,
+    "H2O": 312.2,
+    "CO2": 15.6,
+    "CH4": 4.0,
+    "O3": 122.8
+   },
+   "changed_by_code": false,
+   "grade": "careful"
+  }
+ ]
+}

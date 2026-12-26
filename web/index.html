@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Someone Else's Sky</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6dd7a'/%3E%3Ccircle cx='21' cy='16' r='3' fill='%2325264a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="marks" tabindex="0" aria-label="The sky. Drag to look around, click a star to choose it."></canvas>
+<div class="glass" aria-hidden="true"></div>
+
+<header>
+  <h1>Someone Else's Sky</h1>
+  <nav aria-label="Views">
+    <button id="v-home" class="on">From Earth</button>
+    <button id="v-strip">Who can see us</button>
+    <button id="v-exam">The blind test</button>
+  </nav>
+</header>
+
+<div id="flight" hidden aria-live="off">
+  <span class="big" id="f-ly">0</span><span class="unit">light years from home</span>
+  <p id="f-year"></p>
+</div>
+
+<div id="stripbar" hidden>
+  <button id="play" aria-label="Play time">Play</button>
+  <div class="slide">
+    <output id="yr" for="year">2026</output>
+    <input id="year" type="range" min="-3000" max="7000" step="10" value="2026" aria-label="Year">
+  </div>
+</div>
+
+<aside id="slip" aria-live="polite"></aside>
+<p id="load">Placing 427,667 real stars</p>
+<script type="module" src="main.js"></script>
+</body>
+</html>

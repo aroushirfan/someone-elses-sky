@@ -1,0 +1,45 @@
+{
+ "world": "venus",
+ "ly": 20,
+ "size": 15,
+ "seed": 1,
+ "model": "openai/gpt-oss-20b",
+ "events": [
+  {
+   "who": "keeper",
+   "say": "We look at violet to see ozone. Ozone can show life.",
+   "look": "violet",
+   "nights": 40
+  },
+  {
+   "who": "telescope",
+   "band": "violet",
+   "nights": 40,
+   "blocked": false,
+   "marks": {
+    "O3": 1.3
+   },
+   "left": 0
+  },
+  {
+   "who": "finder",
+   "say": "The violet mark is strong. It shows a gas that could help life."
+  },
+  {
+   "who": "doubter",
+   "say": "The violet signal could come from volcanic gases or simple atmospheric chemistry, not necessarily life. With no red or heat marks and only weak ozone, there is no proof of living processes."
+  },
+  {
+   "who": "verdict",
+   "verdict": "cannot tell",
+   "sure": 50,
+   "why": "We see a strong violet signal but no red, heat or strong ozone. It could be from volcanoes or normal air. We cannot be sure.",
+   "message": "We cannot say for sure if life exists.",
+   "marks": {
+    "O3": 1.3
+   },
+   "changed_by_code": false,
+   "grade": "careful"
+  }
+ ]
+}
