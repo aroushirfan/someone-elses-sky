@@ -50,7 +50,7 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-nu
 .marks u { height: 9px; border-radius: 3px; background: #ece9f5; display: block; text-decoration: none; position: relative; overflow: hidden } .marks u i { position: absolute; inset: 0 auto 0 0; background: var(--lilac) } .marks .real i { background: var(--ink) }
 .marks em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums }
 .verdict { padding: 16px 18px; border-radius: 8px; margin: 6px 0 16px } .verdict b { font-size: 22px; letter-spacing: -.02em; display: block; line-height: 1.2; margin-bottom: 6px }
-.lid { transform-box: fill-box; transform-origin: top; animation: blink 5.5s infinite } .say:nth-child(2n) .lid { animation-delay: 1.7s }
+.lid { transform: scaleY(0); transform-box: fill-box; transform-origin: top; animation: blink 5.5s infinite } .say:nth-child(2n) .lid { animation-delay: 1.7s }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(0) } 97% { transform: scaleY(1) } }
 .row { display: flex; gap: 8px; align-items: center; margin: 0 0 12px } .row label { margin: 0; font-weight: 400 } .row input { width: 18px; height: 18px; accent-color: var(--ink); flex: none }
 
