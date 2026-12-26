@@ -144,7 +144,7 @@ function setYear(y) { // who is in line with Earth's orbit in this year
   view.year = y; view.pole = pole(view.still ? 2000 : y); inStrip.clear(); const r = sky.rows, [a, b, c] = view.pole, t = y - 2016;
   for (let i = 1; i < sky.count; i++) { const o = i * 8; if (r[o]*r[o] + r[o+1]*r[o+1] + r[o+2]*r[o+2] > 106378) continue;
     const x = r[o] + r[o+3]*t, u = r[o+1] + r[o+4]*t, z = r[o+2] + r[o+5]*t, h = x*a + u*b + z*c; if (h * h < 2.12309e-5 * (x*x + u*u + z*z)) inStrip.add(i); }
-  $("#year").value = y; $("#yr").textContent = yearText(y); const n = $("#count"); if (n) n.textContent = inStrip.size.toLocaleString("en"); dirty = true;
+  $("#year").value = y; $("#yr").textContent = yearText(Math.floor(y)); const n = $("#count"); if (n) n.textContent = inStrip.size.toLocaleString("en"); dirty = true;
 }
 
 // ---------- the paper slip ----------
@@ -164,7 +164,7 @@ function homeSlip() {
     const near = nearestTo(ly); dayOut.replaceChildren(P(`The light from that day is reaching ${nameOf(near)} about now. From there, that day is just happening.`), choices([[near, "go and look back"]])); };
   const all = [...zone].filter(([, [a, b]]) => a <= NOW && b >= NOW).map(([i]) => i);
   fill(H2("If aliens exist, could they find us?"), P("Pick a star. You will fly there, turn around, and look at Earth like an alien would."),
-    choices([[find("Asellus Australis"), "start with this one"], [find("Proxima Centauri"), "our closest star"], [find("TRAPPIST-1"), "has seven planets"], [find("Vega"), "bright and blue"], [find("Betelgeuse"), "a giant, very far"]]),
+    choices([[find("Asellus Australis"), "start with this one"], [find("Proxima Centauri"), "our closest neighbour"], [find("TRAPPIST-1"), "has seven planets"], [find("Vega"), "bright and blue"], [find("Betelgeuse"), "a giant, very far"]]),
     B("Surprise me", "go", () => fly(all[Math.random() * all.length | 0])),
     H3("Go to a star you know"), el("label", { htmlFor: "find", textContent: "Star name" }), box, out,
     H3("Pick a special day"), P("Maybe a birthday. See which star can see that day now. It is not saved anywhere.", "quiet"), el("label", { htmlFor: "day", textContent: "Date" }), day, dayOut);
@@ -250,8 +250,8 @@ function stepCrew(i, ly) {
 }
 
 function stripSlip() {
-  fill(H2("Which stars can see us?"), P("Think of a thin TV. From the side you see nothing, and you have to sit in the right place. It is the same with Earth. Only some stars are in the right place to see it pass in front of the Sun."),
-    el("div", { className: "fact big" }, el("b", { id: "count", textContent: inStrip.size.toLocaleString("en") }), el("span", { textContent: "stars are in the right place" })),
+  fill(H2("Which stars can see us?"), P("Think of a TV. If you sit too far to the side, you can't see the picture. It is the same with Earth. Only some stars are in the right place to see it pass in front of the Sun."),
+    el("div", { className: "fact tall" }, el("b", { id: "count", textContent: inStrip.size.toLocaleString("en") }), el("span", { textContent: "stars are in the right place" })),
     P("They are the red dots, and the yellow dot is us. Press Play to move through 10,000 years. Click a red dot to fly there."),
     H3("Next to see us"), choices([...zone].filter(([i, [a]]) => a > NOW && a < NOW + 1200 && named(i)).sort((a, b) => a[1][0] - b[1][0]).slice(0, 4).map(([i, [a]]) => [i, `around ${yearText(a)}`])),
     more("For space fans", P("In 2021, scientists made a list of 2,034 stars that can see us at some time in 10,000 years. I followed their steps and got the same 2,034 stars."), P("But Earth's path around the Sun slowly tilts, and their steps don't mention that. With the tilt, I get 3,675 stars."), P("No scientist has checked this yet, so it is a question and not a fact."),

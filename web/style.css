@@ -59,7 +59,7 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-nu
 .dots { display: flex; gap: 6px; margin-bottom: 20px } .dots button { flex: 1; height: 18px; padding: 0; position: relative } .dots button::after { content: ""; position: absolute; inset: 6px 0; border-radius: 4px; background: #e3dff0 } .dots .on::after { background: var(--wax) }
 .page { flex: 1 0 auto; animation: come .45s cubic-bezier(.2, .8, .3, 1) } @keyframes come { from { transform: translateX(26px); opacity: 0 } }
 .foot { position: sticky; bottom: 0; display: flex; gap: 10px; background: linear-gradient(#fcfbfd00, var(--slip) 22%); padding: 26px 0 22px } .soft { padding: 12px 20px; border-radius: 12px; background: #ece9f5; font-weight: 600; white-space: nowrap } .soft:hover { background: var(--lilac) }
-.fact { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 6px } .fact b { font-size: 60px; letter-spacing: -.05em; line-height: 1 } .fact.big { flex-direction: column; gap: 2px; margin-bottom: 14px } .fact.big b { color: var(--wax) }
+.fact { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 6px } .fact b { font-size: 60px; letter-spacing: -.05em; line-height: 1 } .fact.tall { flex-direction: column; gap: 2px; margin-bottom: 14px } .fact.tall b { color: var(--wax) }
 .year { font-size: 92px; font-weight: 700; letter-spacing: -.06em; line-height: 1; margin: 6px 0 14px }
 .pic { margin: 6px 0 8px; border-radius: 14px !important }
 .answer { padding: 16px 18px; border-radius: 14px; margin: 14px 0 } .answer b { display: block; font-size: 23px; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 4px }
