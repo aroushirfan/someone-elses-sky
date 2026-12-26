@@ -14,28 +14,26 @@ Pick a star, fly there past 427,667 real stars, turn around and look for home. F
 
 ![The stars that are in the right place to see us, as red dots](docs/which-stars.png)
 
-## Start it
-Double click `start.cmd`, or run
+## Try it
+You need [Python](https://www.python.org/downloads/) and Windows. Open PowerShell in this folder and paste these lines one by one.
 
-```
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python -m sky.app
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.\start.cmd
 ```
 
-and open http://127.0.0.1:4350. It runs only on this computer. The sky needs no key. The AI crew needs a free Groq key in a file called `.env`, as `LLM_API_KEY=...`
+It opens http://127.0.0.1:4350. Almost everything works without a key. Only the three AI aliens need one. Make a file called `.env` and write `LLM_API_KEY=` followed by a free [Groq](https://console.groq.com) key.
 
-## Check it
-```
-.venv\Scripts\python -m pytest                     tests, about 10 seconds, no AI used
-.venv\Scripts\python -m evals.exam rules           the blind test without AI
-.venv\Scripts\python -m evals.exam ai earth 2      the blind test with the AI crew, one world
-.venv\Scripts\python -m evals.compare_with_study   compares with the published list
-```
-The comparison needs the raw star lists in `data/raw`, which are too big to keep here.
+## Are the aliens any good?
+We gave them six planets without telling the names. They got 3 right, were not sure about 2, and got 1 wrong. A dead planet with lots of oxygen tricked them.
 
-## Read more
-[How it works, and what is not perfect](docs/HOW-IT-WORKS.md)
+## Is it finished?
+The website works. What is left:
+- Stop the aliens from being tricked by oxygen.
+- Ask an astronomer about one thing. Scientists made a list of 2,034 stars that can see Earth pass the Sun. When I also count that Earth's path slowly tilts, I get 3,675. Nobody has checked this yet, so it is a question and not a fact.
+
+More for developers is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
 
 ## Thanks to
 * Gaia Catalogue of Nearby Stars (Gaia Collaboration, Smart et al. 2021), ESA Gaia, through the GAVO data centre
@@ -47,3 +45,5 @@ The comparison needs the raw star lists in `data/raw`, which are too big to keep
 * Fonts Schibsted Grotesk and Reenie Beanie, Open Font License
 
 `data/sky.json` mixes in the CC BY-SA sources, so that file is CC BY-SA 4.0 too.
+
+Built in December 2026 with Claude Code.
