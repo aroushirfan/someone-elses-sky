@@ -1,13 +1,18 @@
 # Someone Else's Sky
 
-We look for life around other stars. This asks it the other way round. **Could anyone out there find us?**
+People always ask if aliens exist. This turns it around. **If they do, could they find us?**
 
-Pick a star, fly there past 427,667 real stars, turn around and look for home. Then see
+![A red sunset on an imagined planet, with our Sun circled in the sky](docs/landing.png)
 
-* which year of Earth is arriving there tonight
-* if they can see Earth cross the Sun, and when
-* how big a telescope they need to notice that we are alive
-* what three AI astronomers think when they get only that faint light, and nobody tells them which planet it is
+Pick a star, fly there past 427,667 real stars, turn around and look for home. Five small steps then show
+
+* where our Sun is in their sky
+* which year of Earth they see tonight
+* if they can notice Earth
+* how big a telescope they need to tell that we are alive
+* what three AI aliens think, when they get only a little light and nobody tells them it is Earth
+
+![The stars that are in the right place to see us, as red dots](docs/which-stars.png)
 
 ## Start it
 Double click `start.cmd`, or run
