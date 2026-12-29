@@ -1,5 +1,6 @@
 import { Sky, add, cross, dot, fromQuat, len, mul, norm, pole, slerp, toQuat } from "./sky.js";
 import { whatHappened } from "./facts.js";
+import { paint } from "./postcard.js";
 
 const $ = s => document.querySelector(s), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const NOW = new Date().getFullYear() + (new Date().getMonth() + .5) / 12;
@@ -185,7 +186,13 @@ function stepHome(i, ly) {
   return [H2(`Welcome to ${nameOf(i)}`), P(m < 6.2 ? "See the yellow dot in the red circle? That is our Sun. Everyone you know lives next to that dot." : "The yellow dot in the red circle is where our Sun is. Everyone you know lives there."),
     el("div", { className: "fact" }, el("b", { textContent: say(ly) }), el("span", { textContent: "light years from home" })), P("One light year is how far light travels in a year. Nothing is faster than light.", "quiet"),
     P(m < 2 ? "From here, our Sun is one of the bright stars at night." : m < 6.2 ? "From here, our Sun is just a normal small star at night." : m < 10 ? "From here, you would need binoculars to see our Sun." : "From here, you would need a good telescope to see our Sun."),
-    P(n ? `${n > 1 ? n + " planets have" : "One planet has"} been found here. Nobody knows what the ground looks like, so the hills are imagined.` : "No planets are in our list for this star, so the hills are imagined.", "quiet")];
+    P(n ? `${n > 1 ? n + " planets have" : "One planet has"} been found here. Nobody knows what the ground looks like, so the hills are imagined.` : "No planets are in our list for this star, so the hills are imagined.", "quiet"),
+    B("Save a postcard from here", "soft card", () => postcard(i, ly))];
+}
+async function postcard(i, ly) { // the sky is drawn again first, because the browser forgets the last picture
+  const b = slip.querySelector(".card"); draw(); b.textContent = "Printing it";
+  const c = await paint([$("#gl"), marks], { dpr: sky.dpr, cx: cam.cx, cy: cam.cy, w: sky.W, h: sky.H, name: nameOf(i), away: say(ly), sees: yearText(NOW - ly), color: tint(i) });
+  c.toBlob(blob => { const a = el("a", { href: URL.createObjectURL(blob), download: `postcard-from-${nameOf(i).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); b.textContent = "Saved. Print another one"; }, "image/png");
 }
 function stepYear(i, ly) {
   const y = NOW - ly;

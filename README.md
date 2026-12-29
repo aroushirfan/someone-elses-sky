@@ -4,6 +4,8 @@ People always ask if aliens exist. This turns it around. **If they do, could the
 
 ![A red sunset on an imagined planet, with our Sun circled in the sky](docs/landing.png)
 
+![A postcard from the star Vega](docs/postcard.png)
+
 Pick a star, fly there past 427,667 real stars, turn around and look for home. Five small steps then show
 
 * where our Sun is in their sky
@@ -11,6 +13,8 @@ Pick a star, fly there past 427,667 real stars, turn around and look for home. F
 * if they can notice Earth
 * how big a telescope they need to tell that we are alive
 * what three AI aliens think, when they get only a little light and nobody tells them it is Earth
+
+You can save a postcard from every star you visit.
 
 ![The stars that are in the right place to see us, as red dots](docs/which-stars.png)
 
