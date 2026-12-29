@@ -26,6 +26,9 @@ What was checked: the tilt agrees with JPL Horizons (NASA) within 0.002 degrees 
 
 What was **not** checked: no astronomer has looked at this. The method text of the study does not mention the tipping, but something could have been missed or misunderstood. It is a question, not a discovery. Today's stars are almost the same either way.
 
+## The public page
+GitHub Pages only serves plain files, so nothing runs behind the page there. The telescope numbers are counted in the browser (`web/telescope.js`), and a test checks that they match `sky/telescope.py`. The aliens show saved answers from `data/exam.json`. After a new exam, run `python -m sky.saved` to update that file.
+
 ## The telescope
 The six worlds were made with NASA's Planetary Spectrum Generator. The telescope code then counts how much light would arrive, and how much noise comes with it.
 

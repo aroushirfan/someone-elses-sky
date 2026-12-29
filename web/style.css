@@ -79,3 +79,4 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-nu
   #stripbar { left: 14px; right: 14px; bottom: calc(50% + 18px) } output { font-size: 24px } #load { left: 18px; bottom: calc(50% + 24px) }
 }
 @media (prefers-reduced-motion: reduce) { .lid, .page { animation: none } .pick button { transition: none } }
+.asks { display: grid; gap: 10px; margin: 18px 0 12px; } .asks button { width: 100%; margin: 0; }

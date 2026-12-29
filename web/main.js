@@ -1,8 +1,11 @@
 import { Sky, add, cross, dot, fromQuat, len, mul, norm, pole, slerp, toQuat } from "./sky.js";
 import { whatHappened } from "./facts.js";
 import { paint } from "./postcard.js";
+import { nightsNeeded } from "./telescope.js";
 
 const $ = s => document.querySelector(s), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const ONLINE = !["127.0.0.1", "localhost"].includes(location.hostname); // on the public page the aliens can only show saved answers
+const saved = {}, load = name => saved[name] ??= fetch(new URL(`../data/${name}.json`, import.meta.url)).then(r => { if (!r.ok) throw Error(name); return r.json(); }).catch(e => { delete saved[name]; throw e; });
 const NOW = new Date().getFullYear() + (new Date().getMonth() + .5) / 12;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const marks = $("#marks"), pen = marks.getContext("2d"), slip = $("#slip");
@@ -221,8 +224,8 @@ const DISH = [[2.4, "Small", "we have this"], [6.5, "Big", "our best one"], [15,
 function sizes(then) { return el("div", { className: "sizes" }, ...DISH.map(([d, a, b], k) => { const x = B("", d === telescope ? "on" : "", () => { telescope = d; x.parentNode.querySelectorAll("button").forEach(q => { q.classList.toggle("on", q === x); q.ariaPressed = q === x; }); then(); }), r = 8 + k * 4; x.ariaPressed = d === telescope; const pic = el("span"); pic.innerHTML = `<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 34 20 53M28 34l8 19" stroke="#25264a" stroke-width="2.500" stroke-linecap="round"/><circle cx="28" cy="${36 - r / 2}" r="${r}" fill="#f6dd7a" stroke="#25264a" stroke-width="2"/><circle cx="28" cy="${36 - r / 2}" r="${r * .45}" fill="#fff"/></svg>`; x.append(pic, el("strong", { textContent: a }), el("small", { textContent: b })); return x; })); }
 function stepLife(i, ly) {
   const out = el("div", { className: "found" }), verdict = el("div"); const wait = n => n == null || n > 365 ? null : n < 1 ? "in one night" : n < 60 ? `in ${Math.ceil(n)} nights` : `in ${Math.round(n / 30)} months`;
-  const ask = async () => { const d = telescope, r = await fetch(`/api/far?ly=${ly}&size=${d}&nights=10`).then(r => r.json()).catch(() => null); if (!out.isConnected || d !== telescope) return; if (!r) return out.replaceChildren(P("The program is not answering. Start it again."));
-    const n = Object.fromEntries(r.gases.map(g => [g.gas, g.nights])), best = Math.min(n.oxygen ?? 1e9, n.ozone ?? 1e9), got = [["Oxygen", "plants make it", wait(best)], ["Methane", "cows and tiny living things make it", wait(n.methane)], ["Water", "all life we know needs it", wait(n["water vapour"])]];
+  const ask = async () => { const d = telescope, file = await load("worlds").catch(() => null); if (!out.isConnected || d !== telescope) return; if (!file) return out.replaceChildren(P("The numbers did not load. Reload the page."));
+    const n = nightsNeeded(file, ly, d), best = Math.min(n.O2 ?? 1e9, n.O3 ?? 1e9), got = [["Oxygen", "plants make it", wait(best)], ["Methane", "cows and tiny living things make it", wait(n.CH4)], ["Water", "all life we know needs it", wait(n.H2O)]];
     out.replaceChildren(...got.map(([a, b, w]) => el("div", { className: w ? "got" : "" }, el("strong", { textContent: a }), el("small", { textContent: b }), el("em", { textContent: w ? "found " + w : "can't see it" }))));
     const [o, m, h2o] = got.map(g => g[2]), v = o && m ? ["yes", "Yes, probably", "Oxygen and methane together is a strong sign that something is alive."] : o ? ["idk", "Maybe", "They would find oxygen. That is a good sign, but a dead planet can have oxygen too."] : m || h2o ? ["idk", "Not sure", "They would learn a little about our air, but not enough."] : ["no", "No", "The Sun is so bright that it hides Earth. Try a bigger telescope."];
     verdict.className = "answer " + v[0]; verdict.replaceChildren(el("b", { textContent: v[1] }), el("span", { textContent: v[2] })); };
@@ -245,15 +248,24 @@ function lines(events) {
     else if (e.who === "stopped") out.push(P(/allowance/.test(e.say) ? "The aliens are asleep, because the free AI is used up for now. Try again in some hours." : `The aliens had to stop because ${e.say}.`)); }
   return out;
 }
+const cast = () => el("div", { className: "cast" }, ...Object.keys(FACE).map(k => el("div", {}, face(k), el("strong", { textContent: NAMES[k] }), el("small", { textContent: JOB[k] }))));
+function stepSaved() { // the public page has no AI key, so it shows answers that were saved before
+  const log = el("div", { className: "log" }); let last = "earth";
+  const show = async pick => { const all = await load("exam").catch(() => null); if (!log.isConnected) return; if (!all) return log.replaceChildren(P("Their answer did not load. Reload the page.")); const d = pick(all); last = d.world;
+    log.replaceChildren(P(`They looked from ${d.ly} light years away, with a telescope ${d.size} metres wide.`, "quiet"), ...lines([...d.events.slice(0, -1), { ...d.events.at(-1), world: d.name, alive: d.alive }])); log.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
+  return [H2("Now ask the aliens"), P("These three are played by AI. They look at one tiny dot of light and must decide if anything lives there. We don't tell them which planet it is."), cast(),
+    el("div", { className: "asks" }, B("Show them Earth", "go", () => show(all => all.find(d => d.world === "earth"))), B("Trick them with a surprise planet", "soft", () => show(all => { const rest = all.filter(d => d.world !== "earth" && d.world !== last); return rest[Math.random() * rest.length | 0]; }))),
+    P("These are real answers from the AI, saved on 26 December 2026. They can be wrong.", "quiet"), log];
+}
 function stepCrew(i, ly) {
+  if (ONLINE) return stepSaved();
   const secret = el("input", { type: "checkbox", id: "secret" }), wake = B("Let them look", "go"), log = el("div", { className: "log" }), id0 = i;
   wake.onclick = async () => { wake.disabled = true; const r = await fetch("/api/crew", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ star: nameOf(i).slice(0, 60), ly, size: telescope, mystery: secret.checked }) }).catch(() => null);
     if (!r?.ok) { log.replaceChildren(P(!r ? "The program on this computer is not answering. Start it again." : r.status === 409 ? "The aliens are already busy. Wait a minute." : "This star is too far away for them.")); wake.disabled = false; return; }
     const { id } = await r.json(); let shown = -1; wake.textContent = "They are looking"; clearInterval(poll);
     poll = setInterval(async () => { const j = await fetch("/api/crew").then(r => r.json()).catch(() => null); if (!j || j.id !== id || !log.isConnected || here !== id0) return; if (j.events.length !== shown) { shown = j.events.length; log.replaceChildren(...lines(j.events)); if (shown) log.lastElementChild.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); } if (!j.running) { clearInterval(poll); wake.disabled = false; wake.textContent = "Ask again"; } }, 900); };
   return [H2("Now ask the aliens"), P("These three are played by AI. They look at one tiny dot of light and must decide if anything lives there. We don't tell them it is Earth."),
-    el("div", { className: "cast" }, ...Object.keys(FACE).map(k => el("div", {}, face(k), el("strong", { textContent: NAMES[k] }), el("small", { textContent: JOB[k] })))),
-    H3("Their telescope"), sizes(() => {}), el("div", { className: "row" }, secret, el("label", { htmlFor: "secret", textContent: "Trick them with a surprise planet" })), wake, P("It takes a minute or two, and works about ten times a day.", "quiet"), log];
+    cast(), H3("Their telescope"), sizes(() => {}), el("div", { className: "row" }, secret, el("label", { htmlFor: "secret", textContent: "Trick them with a surprise planet" })), wake, P("It takes a minute or two, and works about ten times a day.", "quiet"), log];
 }
 
 function stripSlip() {
@@ -267,7 +279,7 @@ function stripSlip() {
 const PLAIN = { earth: "Earth today", young: "Earth long ago, before oxygen", venus: "A planet like Venus", mars: "A planet like Mars", waterless: "A dead planet with lots of oxygen", titan: "A frozen planet" };
 async function examSlip() {
   if (tween) return; clearInterval(poll); if (mode !== "home") goHome(); tabs("exam"); fill(H2("Are the aliens any good?"), P("One moment"));
-  const r = await fetch("/api/exam").then(r => r.json()).catch(() => []), grade = d => d.events.at(-1).grade, n = g => r.filter(d => grade(d) === g).length;
+  const r = await load("exam").catch(() => []), grade = d => d.events.at(-1).grade, n = g => r.filter(d => grade(d) === g).length;
   const row = d => { const g = grade(d), v = d.events.at(-1).verdict; return el("details", { className: "test" }, el("summary", {}, el("div", {}, el("strong", { textContent: PLAIN[d.world] ?? d.name }), el("small", { textContent: `${d.alive ? "Has life" : "No life"}. They said ${v === "cannot tell" ? "we can't tell" : v}.` })), el("span", { className: "tag " + (g === "right" ? "yes" : g === "careful" ? "idk" : "no"), textContent: g === "right" ? "Right" : g === "careful" ? "Not sure" : "Wrong" })), ...lines(d.events)); };
   fill(H2("Are the aliens any good?"), P("To find out, we gave them six planets and hid the names. Two have life and four don't."),
     r.length ? el("div", { className: "score" }, ...[["right", "right", "yes"], ["careful", "not sure", "idk"], ["WRONG", "wrong", "no"]].map(([k, t, c]) => el("div", { className: c }, el("b", { textContent: n(k) }), t))) : P("No test has been run yet."),
@@ -292,8 +304,8 @@ $("#play").onclick = () => { playing = !playing; $("#play").textContent = playin
 // ---------- start ----------
 let bigNames = [], famous = new Set();
 try {
-  const [bin, json] = await Promise.all([fetch("/data/sky.bin").then(r => r.arrayBuffer()), fetch("/data/sky.json").then(r => r.json()), document.fonts.load("20px Reenie"), document.fonts.load("500 14px Schibsted")]);
+  const [bin, json] = await Promise.all([fetch(new URL("../data/sky.bin", import.meta.url)).then(r => { if (!r.ok) throw Error("sky.bin"); return r.arrayBuffer(); }), load("sky"), document.fonts.load("20px Reenie"), document.fonts.load("500 14px Schibsted")]);
   info = json; for (const [i, a, b] of info.zone) zone.set(i, [a, b]); sky = new Sky($("#gl"), new Float32Array(bin));
   bigNames = Object.keys(info.names).map(Number).filter(i => sky.magnitude(i, distance(i)) < 6 && !/ [A-Z][a-z]{2}$/.test(info.names[i])); famous = new Set([...zone.keys()].filter(i => named(i) && (info.planets[i] || distance(i) < 14)));
   shape(); stand([0, 0, 1], [.25, .95, -.12]); homeSlip(); $("#load").remove(); requestAnimationFrame(frame);
-} catch (e) { $("#load").textContent = /webgl/.test(e.message) ? "This browser can't draw the sky. Try Chrome or Edge." : "The sky did not load. Start the program again and reload the page."; console.error(e); }
+} catch (e) { $("#load").textContent = /webgl/.test(e.message) ? "This browser can't draw the sky. Try Chrome or Edge." : ONLINE ? "The sky did not load. Reload the page." : "The sky did not load. Start the program again and reload the page."; console.error(e); }

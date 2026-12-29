@@ -1,5 +1,7 @@
 # Someone Else's Sky
 
+**Try it here: https://aroushirfan.github.io/someone-elses-sky/**
+
 People always ask if aliens exist. This turns it around. **If they do, could they find us?**
 
 ![A red sunset on an imagined planet, with our Sun circled in the sky](docs/landing.png)
@@ -18,8 +20,8 @@ You can save a postcard from every star you visit.
 
 ![The stars that are in the right place to see us, as red dots](docs/which-stars.png)
 
-## Try it
-You need [Python](https://www.python.org/downloads/) and Windows. Open PowerShell in this folder and paste these lines one by one.
+## Run it on your computer
+The website above shows saved answers from the aliens. On your own computer they can answer live. You need [Python](https://www.python.org/downloads/) and Windows. Open PowerShell in this folder and paste these lines one by one.
 
 ```powershell
 py -m venv .venv

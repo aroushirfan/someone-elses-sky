@@ -17,15 +17,9 @@ def test_other_websites_are_kept_out():
     assert page.get("/", headers={"host": "evil.example"}).status_code == 403
 
 
-@pytest.mark.parametrize("path", ["/data/..%2f.env", "/.env", "/data/raw", "/data/worlds.json"])
+@pytest.mark.parametrize("path", ["/data/..%2f.env", "/.env", "/data/raw", "/data/runs", "/sky/app.py"])
 def test_private_files_stay_private(path):
     assert page.get(path).status_code == 404
-
-
-def test_far_away_numbers():
-    near, far = page.get("/api/far?ly=5&size=6").json(), page.get("/api/far?ly=300&size=6").json()
-    assert near["brightness"] < far["brightness"] and near["reach"] > far["reach"]
-    assert page.get("/api/far?ly=-9&size=99999").status_code == 200
 
 
 def test_crew_checks_what_you_send():
